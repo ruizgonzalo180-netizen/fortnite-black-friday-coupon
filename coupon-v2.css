@@ -1,0 +1,104 @@
+/* Coupon artwork and motion reconstructed from the supplied example video. */
+/* The price must cover the recording from its first paint, before the sampled
+   background finishes loading. The same panel survives outfit preview changes. */
+.price-patch {z-index:2;background:linear-gradient(90deg,#03172d,#042241)}
+/* Keep the actual query editable and searchable while blurring only its letters. */
+.search-form input:not(:placeholder-shown) {color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 .6cqw #deddeb;caret-color:white}
+.search-form input::placeholder {color:#c5c5d7;-webkit-text-fill-color:#c5c5d7;text-shadow:none}
+.coupon-price-line {display:flex;align-items:center;gap:.35cqw}
+.coupon-price-original {margin-left:.3cqw;color:#9eafc2;font-size:1.4cqw;font-weight:900;text-decoration-line:line-through;text-decoration-thickness:.13cqw}
+/* Reuse the actual V-Bucks glyph at (44,1215), 30x30, in the 2266x1488 recording frame.
+   Luminance masking keeps its original shape and lets each price background show through. */
+.vbucks-icon {display:inline-block;flex:none;width:1em;height:1em;font-size:1.35cqw;background:currentColor;mask-image:url('assets/yuri.jpg');mask-mode:luminance;mask-repeat:no-repeat;mask-size:75.533333em 49.6em;mask-position:-1.466667em -40.5em;clip-path:circle(45% at 50% 50%)}
+.shop-price {gap:.25cqw}
+.shop-price .vbucks-icon {font-size:.95cqw}
+.purchase-button.has-progress {padding-left:2.15cqw;background:#f6ff17}
+.purchase-progress {position:absolute;left:.4cqw;top:50%;transform:translateY(-50%);width:2.12cqw;height:2.12cqw;object-fit:fill;pointer-events:none}
+#stage[data-purchase-phase="loading"] #sceneImage,
+#stage[data-purchase-phase="loading"] #media,
+#stage[data-purchase-phase="loading"] #controls > :not(.redemption-overlay) {filter:blur(.31cqw)}
+.redemption-overlay {position:absolute;inset:0;z-index:15;display:grid;place-items:center;pointer-events:none;background:#05244b0a}
+.redemption-spinner {display:block;width:.82cqw;height:.82cqw;border:.12cqw solid #9ab3bf80;border-top-color:#fff2c2;border-right-color:transparent;border-radius:50%;animation:redeem-loading-spin .65s linear infinite}
+@keyframes redeem-loading-spin {to {transform:rotate(360deg)}}
+.claim-footer-film {clip-path:inset(74.7% 0 0 0)}
+.owned-actions {position:absolute;inset:0;background-size:100% 100%;clip-path:inset(90% 0 0 78%);pointer-events:none}
+.claim-selection,.claim-caption-mask {position:absolute;inset:0;background-size:100% 100%;pointer-events:none}
+.claim-selection {clip-path:inset(75% 40.5% 13.3% 41.2%);animation:claim-selection-out 250ms 750ms linear both}
+.claim-caption-mask {animation:claim-caption-out 250ms 750ms linear both}
+.claim-caption-mask.left {clip-path:inset(14% 66% 65% 0)}
+.claim-caption-mask.right {clip-path:inset(14% 0 65% 65%)}
+@keyframes claim-selection-out {from {opacity:1}to {opacity:0}}
+@keyframes claim-caption-out {from {opacity:0}to {opacity:1}}
+.coupon-result {
+  left:2.95%;top:24.1%;width:12.6%;height:19.187%;
+  padding:0;border:0;border-radius:0;background:#001881;box-shadow:none;overflow:visible;
+}
+.coupon-result:before {content:none}
+.coupon-result img {display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.coupon-result:focus-visible {outline:.2cqw solid #fff;outline-offset:.2cqw}
+.coupon-reveal {position:absolute;inset:0;z-index:8;pointer-events:none;perspective:90cqw;perspective-origin:50% 47.5%;overflow:visible}
+.coupon-ticket-motion {
+  position:absolute;left:23%;top:29.4%;width:54%;aspect-ratio:2.27;
+  transform-origin:50% 50%;transform-style:preserve-3d;
+  animation:coupon-reference-motion calc(700ms * var(--coupon-duration-scale,2)) linear both;
+  will-change:transform;
+}
+.coupon-ticket-face {position:absolute;inset:0;backface-visibility:hidden;transform-style:flat}
+.coupon-ticket-front {transform:translateZ(.16cqw)}
+.coupon-ticket-back {transform:rotateY(180deg) translateZ(.16cqw)}
+.coupon-ticket-art,.coupon-ticket-rim {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.coupon-ticket-rim {filter:brightness(.72) saturate(.85);backface-visibility:hidden}
+.coupon-activation-stamp {
+  position:absolute;left:29.4%;bottom:1.9%;width:41.5%;height:16.8%;
+  display:flex;align-items:center;justify-content:center;gap:.6cqw;
+  background:linear-gradient(110deg,#ffe55b,#ffc92e 60%,#ffae23);
+  color:#1e0b1d;border:.16cqw solid #ffe69b;border-radius:.3cqw;
+  box-shadow:0 .13cqw 0 .11cqw #3c0926;transform:skewX(-8deg);
+  animation:coupon-reference-stamp calc(110ms * var(--coupon-duration-scale,2)) calc(200ms * var(--coupon-duration-scale,2)) cubic-bezier(.14,.8,.25,1) both;
+}
+.coupon-activation-stamp strong {font-family:'Arial Black',Arial,sans-serif;font-size:1.95cqw;font-style:italic;font-weight:1000;letter-spacing:-.07cqw;line-height:1}
+.coupon-activation-stamp b {display:grid;place-items:center;width:2.1cqw;height:2.1cqw;background:#241020;color:#ffe24a;font-size:2cqw;font-weight:1000;line-height:1}
+.coupon-burst {position:absolute;left:50%;top:47.5%;width:0;height:0}
+.coupon-spark {
+  position:absolute;left:0;top:0;width:.45cqw;height:2.5cqw;
+  background:linear-gradient(#fff8c9,#ffd96e 45%,#ee775b);
+  clip-path:polygon(48% 0,100% 100%,40% 77%,0 100%);
+  animation:coupon-reference-sparks calc(var(--burst-duration) * var(--coupon-duration-scale,2)) calc((var(--burst-start) + var(--delay)) * var(--coupon-duration-scale,2)) ease-out both;
+}
+.coupon-spark:nth-child(3n){width:.25cqw;height:1.6cqw;background:#fff1bb}
+.coupon-banner {background:linear-gradient(155deg,#5e0924,#b60029 58%,#a30726);font-family:'Arial Black',Arial,sans-serif;font-size:1.12cqw;font-weight:1000;letter-spacing:.01em;border-radius:.55cqw;box-shadow:inset 0 0 0 .22cqw #78051f,inset 0 0 0 .3cqw #ed7e9e,0 .12cqw .4cqw #11012650}
+.coupon-banner-enter {animation:coupon-reference-banner calc(190ms * var(--coupon-duration-scale,2)) cubic-bezier(.18,.85,.28,1.08) both}
+.coupon-banner .mini-ticket {border-radius:.2cqw;border-width:.12cqw;box-shadow:inset 0 0 0 .1cqw #cc5067,.15cqw .23cqw .2cqw #29001455}
+@keyframes coupon-reference-motion {
+  0% {transform:translate3d(4cqw,3cqw,-10cqw) rotateZ(-34deg) rotateY(-265deg) rotateX(16deg) scale(.25)}
+  4.76% {transform:translate3d(1cqw,0,0) rotateZ(8deg) rotateY(-235deg) rotateX(0deg) scale(.92)}
+  9.52% {transform:translate3d(0,0,0) rotateZ(-7deg) rotateY(-360deg) rotateX(0deg) scale(1.04)}
+  14.29% {transform:translate3d(0,0,0) rotateZ(-7deg) rotateY(-360deg) rotateX(0deg) scale(1)}
+  28.57% {transform:translate3d(0,0,0) rotateZ(-7deg) rotateY(-360deg) rotateX(0deg) scale(1)}
+  38.1% {transform:translate3d(0,0,0) rotateZ(-7deg) rotateY(-360deg) rotateX(0deg) scale(1.02)}
+  47.62%,61.9% {transform:translate3d(0,0,0) rotateZ(-7deg) rotateY(-360deg) rotateX(0deg) scale(1)}
+  66.67% {transform:translate3d(-1cqw,-.5cqw,0) rotateZ(-11deg) rotateY(-360deg) rotateX(0deg) scale(1.035)}
+  71.43% {transform:translate3d(-1cqw,-.7cqw,0) rotateZ(-13deg) rotateY(-360deg) rotateX(0deg) scale(1.07)}
+  76.19% {transform:translate3d(1cqw,0,0) rotateZ(0deg) rotateY(-360deg) rotateX(10deg) scale(.97)}
+  80.95% {transform:translate3d(11cqw,5cqw,0) rotateZ(22deg) rotateY(-375deg) rotateX(20deg) scale(.66)}
+  85.71% {transform:translate3d(25cqw,6cqw,0) rotateZ(14deg) rotateY(-360deg) rotateX(88deg) scale(1.13)}
+  90.48% {transform:translate3d(49cqw,8cqw,0) rotateZ(14deg) rotateY(-360deg) rotateX(90deg) scale(1.08)}
+  95.24%,100% {transform:translate3d(80cqw,10cqw,0) rotateZ(14deg) rotateY(-360deg) rotateX(90deg) scale(1)}
+}
+@keyframes coupon-reference-stamp {
+  0% {opacity:0;transform:skewX(-8deg) scale(1.16) rotate(2deg)}
+  45% {opacity:1;transform:skewX(-8deg) scale(.99) rotate(0deg)}
+  55%,100% {opacity:1;transform:skewX(-8deg) scale(1) rotate(0)}
+}
+@keyframes coupon-reference-sparks {
+  0% {opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--angle)) scale(.2)}
+  15% {opacity:1}
+  60% {opacity:1}
+  100% {opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--angle)) scale(.85)}
+}
+@keyframes coupon-reference-banner {
+  0% {opacity:0;transform:translateX(30cqw)}
+  35% {opacity:1}
+  100% {opacity:1;transform:translateX(0)}
+}
+/* These short animations are the content of this reference-matching demo. */

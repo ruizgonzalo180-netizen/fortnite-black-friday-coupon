@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-01",
+  "asset": "assets/coupon-back-v3.png",
+  "tool": "image_gen built-in",
+  "prompt": "Use case: precise-object-edit. Restore the REVERSE SIDE of the red coupon ticket visible in reference image 1, as a clean flat straight-on game sprite with real transparency. Image 2 is the already-restored FRONT SIDE and supplies the exact canvas, silhouette, aspect ratio, bevel outline thickness and color style to match. Output a reverse-side sprite aligned to that same shape and minimal transparent margins, aspect about 2.27:1. Faithfully reproduce the reverse visible in image 1: glossy coral-red and crimson ticket, pale rose-gold thin double beveled outline, rounded corners, inward semicircle side notches, V notch at top/bottom roughly 72% width, subtle etched thin horizontal lines and diagonal red stripes. A single huge cream-white italic '%' centered in the large LEFT panel; faint dark barcode on the small RIGHT stub. No circular gold seal on this reverse, no BLACK FRIDAY, no EVENT COUPON, no ACTIVATED. Remove all screenshot backgrounds, perspective tilt and white/black social caption overlays; reconstruct obscured artwork. This is a matching reverse to animate a 3D flip, not a new design. Keep the full silhouette visible and isolated, with no outside shadow. Exact text only %. Output only the finished transparent sprite.",
+  "references": [
+    "C:\\Users\\gonzalo\\Documents\\Codex\\2026-12-01\\b\\work\\coupon-motion-v3\\frame-009.jpg",
+    "C:\\Users\\gonzalo\\Documents\\Codex\\2026-12-01\\b\\work\\fortnite-coupon\\assets\\coupon-ticket-v2.png"
+  ],
+  "transparent_background": true,
+  "reference": "WhatsApp Video 2026-12-01 at 10.01.50.mp4",
+  "motion": {
+    "firstVisibleSeconds": 2.683,
+    "backSeconds": 2.717,
+    "frontSeconds": 2.75,
+    "activationSeconds": 2.883,
+    "exitEdgeSeconds": 3.283,
+    "bannerSeconds": 3.383,
+    "durationMs": 700,
+    "bannerDurationMs": 190,
+    "playbackDurationScale": 2,
+    "playbackDurationMs": 1400,
+    "playbackBannerDurationMs": 380,
+    "playbackNote": "The user clarified that the example video is sped up and requested slower coupon playback. All coupon effect timings are scaled uniformly; purchase and claim timings are unchanged."
+  },
+  "claim": {
+    "reference": "IMG_0237.MP4",
+    "confirmationStartSeconds": 126.85,
+    "confirmationDurationSeconds": 1.2,
+    "ownedStartSeconds": 128.1,
+    "ownedDurationSeconds": 2.2
+  },
+  "validationNote": "The browser reported prefers-reduced-motion:reduce. The app-specific static substitution was removed because the user explicitly requested the animated reference sequence."
+}

@@ -1,0 +1,72 @@
+FORTNITE — CUPON
+Proyecto independiente. Vista previa local, 1 de diciembre de 2026.
+
+RECORRIDO
+1. Abre Search (la lupa) y escribe BLACKFRIDAY. Pulsa Enter.
+2. Toca COUPON para activar el ticket rojo.
+3. En Shop, abre Doki Doki Literature Club! Bundle.
+4. Toca USE COUPON: el precio pasa a 0 con 1,800 tachado y aparece REDEEM.
+5. Toca REDEEM. El aro rojo se completa, aparece la carga desenfocada y luego
+   entra Yuri con el efecto azul de la grabacion. Puedes ver los tres personajes
+   y usar CLAIM ALL o EQUIP. Al cambiar de personaje tambien se reproduce
+   su entrada original; despues continua su movimiento de reposo.
+   CLAIM ALL conserva las tres miniaturas y muestra 3 ITEMS COLLECTED.
+   Luego abre la ficha OWNED con las tres marcas verdes y el boton EQUIP.
+6. En Locker, abre Character, selecciona un personaje y pulsa EQUIP.
+7. Vuelve a Play para verlo en el lobby.
+
+REINICIAR
+Cada vez que se abre o recarga la app, el recorrido empieza desde cero:
+cupon sin activar, compras sin canjear, personaje inicial y buscador vacio.
+El progreso solo se conserva mientras esa sesion permanece abierta.
+Tambien puedes tocar el avatar, RESET SCENE y RESET para empezar de nuevo.
+
+ABRIR EL PROYECTO
+Con Node.js instalado, ejecuta en esta carpeta:
+  node preview.cjs
+Y abre http://127.0.0.1:8774/
+Si ya hay una vista previa en ese puerto, puedes usar:
+  node preview.cjs 8784
+Y abrir http://127.0.0.1:8784/
+
+ALCANCE
+Es una recreacion interactiva local de las grabaciones aportadas. El ticket,
+el precio cero y las compras pertenecen a esta demo; no modifican Fortnite
+ni una cuenta de Epic Games. El lobby, la busqueda, la tienda, las recompensas
+y el casillero usan imagenes y fragmentos de esas grabaciones. Los lobbies
+de Sayori y Natsuki usan composiciones estaticas porque no aparecen grabados.
+Los controles ajenos al recorrido del cupon no reproducen el juego completo.
+No incluye TikTok ni Pirate Token. No se ha instalado en el iPad.
+
+ACTUALIZACION DEL CUPON
+La miniatura cuadrada y el ticket se restauraron con image_gen a partir de
+fotogramas del ejemplo. Los recursos estan en assets/coupon-thumbnail-v2.png
+y assets/coupon-ticket-v2.png. Los prompts y referencias estan guardados en
+coupon-assets-provenance.json. La animacion sigue la entrada con giro,
+el sello ACTIVATED con destellos y la salida al aviso inferior derecho.
+Tambien se admite BLAKFRIDAY al buscar.
+El aro de confirmacion y las entradas de las skins se extrajeron de IMG_0237.MP4.
+
+CORRECCION DE LA ANIMACION Y DEL RECLAMO
+El ticket ahora incluye su reverso con %, un giro de dos caras y una salida
+de canto hacia la derecha. Se corrigio una regla de movimiento reducido que
+estaba sustituyendo el giro por una imagen fija en esta vista previa.
+Estas animaciones forman parte del contenido solicitado y se reproducen
+tambien cuando el navegador indica movimiento reducido.
+La confirmacion CLAIM ALL usa el tramo original de la grabacion y conserva
+el personaje elegido hasta pasar a la ficha OWNED.
+La referencia del reverso y la secuencia se guardan en coupon-animation-v3-provenance.json.
+
+AJUSTE DE VELOCIDAD Y PRECIO
+El giro del cupon dura 1,4 segundos. El sello, los destellos y la entrada del
+aviso siguen el mismo ritmo, a la mitad de velocidad del ejemplo acelerado.
+Al aplicar el cupon aparece 0 junto al precio anterior de 1,800 tachado.
+El icono junto al 0 reutiliza la moneda con V de la grabacion, tanto en
+la ficha como en la tienda; ya no se muestra un circulo de texto generico.
+
+ESTABILIDAD DEL PRECIO Y DESENFOQUE
+La ficha conserva el panel de precio al cambiar entre las tres chicas.
+El precio grabado queda cubierto desde el primer fotograma, incluso si
+la imagen que suaviza el fondo tarda en cargar o no esta disponible.
+Las letras del buscador se muestran desenfocadas mientras se escribe y
+despues de buscar. BLACK FRIDAY con espacio tambien activa el resultado.
